@@ -1,0 +1,14 @@
+# 环境变量（含敏感信息，禁止提交）
+.env
+
+# 编译产物
+*.exe
+campus-market-ddd
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

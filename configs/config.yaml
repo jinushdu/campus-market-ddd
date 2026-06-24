@@ -1,0 +1,37 @@
+# ============================================================
+# 校园二手交易平台 - DDD 架构版配置文件
+# ============================================================
+
+server:
+  port: 8088             # 服务监听端口
+  mode: debug            # 运行模式: debug | release | test
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  username: "root"
+  password: "root123"
+  database: "campus_market"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+
+jwt:
+  secret: "campus-market-secret-2026"
+  expire: 24h
+
+ratelimit:
+  rate: 100              # 每秒生成令牌数
+  capacity: 100          # 令牌桶容量
+
+# ── AI 大模型配置 ──
+# 切换模型：改 provider 即可（qwen → deepseek），无需改代码
+llm:
+  provider: "deepseek"       # 大模型提供商: qwen | deepseek
+  model: ""              # 模型名，留空使用默认模型（千问=qwen-turbo, DeepSeek=deepseek-chat）
+  base_url: ""           # 自定义API地址，留空使用默认地址
+  max_tokens: 2000       # 单次回复最大 token 数
+  temperature: 0.7       # 创造性：0=精确, 1=随机
